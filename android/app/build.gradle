@@ -79,9 +79,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.stepan.cocoschallenge"
+    namespace "com.stepan.stockmarketplace"
     defaultConfig {
-        applicationId "com.stepan.cocoschallenge"
+        applicationId "com.stepan.stockmarketplace"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 2

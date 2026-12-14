@@ -1,8 +1,8 @@
-# Cocos Challenge
+# Stock Marketplace App
 
 Traducción de [`PRODUCT_BRIEF.md`](PRODUCT_BRIEF.md). Si hay diferencias, vale la versión en inglés.
 
-Una app de broker minorista para el desafío React Native de Cocos Capital: ver instrumentos, buscar por ticker, ver el portfolio y enviar órdenes BUY/SELL contra la API dummy del desafío.
+Una app de broker minorista de ejemplo, y un template para apps de este tipo: ver instrumentos, buscar por ticker, ver el portfolio y enviar órdenes BUY/SELL. Corre sin servidor: un backend mock dentro del repo responde cada request.
 
 ## Usuarios y tareas principales
 
@@ -30,14 +30,14 @@ Derivados, nunca guardados: rendimiento diario %, valor de mercado, resultado (A
 ## Plataforma
 
 - Forma: una sola app, **React Native bare** (`@react-native-community/cli`), sin Expo.
-- Bundle id / package: `com.stepan.cocoschallenge`
+- Bundle id / package: `com.stepan.stockmarketplace`
 - Idiomas: es (por defecto), en
 - Dispositivos: solo teléfonos
 - Flags de audiencia: menores de 13 años: no · maneja dinero: sí (muestra y opera en ARS; sin pagos)
 
 ## Backend
 
-- API: REST, `https://dummy-api-topaz.vercel.app`, un solo entorno. Cada request manda `X-Enable-Bugs` (por defecto `off`; `easy|medium|hard` inyectan defectos, solo para QA) y `X-Candidate-Id` (requerido por `/portfolio`, `/orders`, `/reset`).
+- API: REST en `API_URL`; vacío significa el backend mock incluido (`src/api/mock`). Cada request manda `X-Enable-Bugs` (por defecto `off`; `easy|medium|hard` inyectan defectos, solo para QA) y `X-Candidate-Id` (requerido por `/portfolio`, `/orders`, `/reset`).
 - Auth: ninguna. El candidate id es toda la identidad.
 - Contrato offline (`docs/offline.es.md`): Idempotency-Key no · `updatedAt` last-write-wins no · 409 con el registro actual no · ids generados en el cliente no.
   **Consecuencia:** las lecturas se cachean (caché persistida de TanStack Query, así que Mercado/Portfolio/Órdenes abren offline con datos viejos y un banner); las escrituras **no** se encolan. Una orden MARKET reenviada minutos después se ejecuta a otro precio, y sin claves de idempotencia un reintento puede duplicar una orden. Offline → enviar deshabilitado con un mensaje.
@@ -48,7 +48,7 @@ Derivados, nunca guardados: rendimiento diario %, valor de mercado, resultado (A
 - Navegación: React Navigation (bottom tabs + native stack; el formulario de orden es una ruta modal).
 - Almacenamiento: react-native-mmkv (persistencia de queries + zustand persist).
 - i18n: i18next + react-native-localize.
-- Env: react-native-config (`API_URL`, `SENTRY_DSN`), `.env.example` commiteado.
+- Env: react-native-config (`API_URL`, `CANDIDATE_ID`, `SENTRY_DSN`), `.env` commiteado solo con valores públicos.
 - Dinero: los precios de la API son floats; se convierten a centavos enteros en el borde, toda la matemática en centavos, un solo `formatMoney` (Intl, es-AR/ARS) y un solo `formatPercent`.
 - Reporte de crashes: Sentry (no hace nada sin DSN)
 - Analytics: ninguno
@@ -58,7 +58,7 @@ Derivados, nunca guardados: rendimiento diario %, valor de mercado, resultado (A
 ## Fuera de alcance por ahora
 
 - Modo oscuro
-- Pantalla de detalle de instrumento (la consigna dice tocar → formulario de orden)
+- Pantalla de detalle de instrumento (tocar abre el formulario de orden)
 - Precios en tiempo real, gráficos
 - Cola de órdenes offline (ver Backend)
 - Tablets

@@ -8,7 +8,7 @@ One line for each choice: what and why. Update this file when you add or replace
 
 | Choice | Why |
 |---|---|
-| Bare React Native (community CLI), no Expo | A product decision for this challenge: the repo shows the native projects and the CocoaPods and Gradle setup directly. The challenge prefers Expo but does not require it. `scripts/run-app.sh` and `verify.sh --full` use the bare toolchain (Xcode, Gradle, Metro). |
+| Bare React Native (community CLI), no Expo | A product decision: the repo shows the native projects and the CocoaPods and Gradle setup directly. `scripts/run-app.sh` and `verify.sh --full` use the bare toolchain (Xcode, Gradle, Metro). |
 | New Architecture and Hermes (template defaults) | These are the current defaults, and all dependencies of this app support them. |
 | pnpm with `nodeLinker: hoisted` | Autolinking, Gradle and CocoaPods expect each `node_modules/<lib>` to be a real directory, not a symlink. For one app, symlinked `node_modules` adds risk and gives nothing. The setting is in `pnpm-workspace.yaml`, because pnpm 11 ignores `.npmrc` for its own options. |
 | `react-native-config` for build-time values | One `.env` file for each environment (`ENVFILE=...`). Both platforms read it natively. `src/config/env.ts` validates it once with zod. `.env` is in git because it holds public values only. |
@@ -18,7 +18,7 @@ One line for each choice: what and why. Update this file when you add or replace
 
 | Choice | Why |
 |---|---|
-| React Navigation: bottom tabs and a native stack. The order sheet and the order detail are modal routes. | The four main jobs of the challenge map to four tabs. "Tap an instrument, then fill the order form" is a modal over any tab. Route params contain ids only. The modals read prices, holdings and orders from the query cache. |
+| React Navigation: bottom tabs and a native stack. The order sheet and the order detail are modal routes. | The four main jobs of the app map to four tabs. "Tap an instrument, then fill the order form" is a modal over any tab. Route params contain ids only. The modals read prices, holdings and orders from the query cache. |
 | TanStack Query for server state, stored in MMKV | It gives caching, retries, offline reads and request cancellation. The server response is the only copy of server data. Each screen calculates its values in `useMemo`. |
 | zustand for client state | The store holds three fields only: the candidate id, the debug bug level and the theme preference (`null` follows the system). Redux is too much boilerplate for three fields. |
 | No offline queue for orders | The API has no idempotency keys. A MARKET order sent later executes at a different price. The app caches reads, but an order needs a connection (`docs/offline.md`). |

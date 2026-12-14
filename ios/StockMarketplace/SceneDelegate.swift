@@ -31,7 +31,7 @@ class SceneDelegate: RCTDefaultReactNativeFactoryDelegate, UIWindowSceneDelegate
     #endif
     
     reactNativeFactory?.startReactNative(
-      withModuleName: "CocosChallenge",
+      withModuleName: "StockMarketplace",
       in: window,
       connectionOptions: connectionOptions
     )

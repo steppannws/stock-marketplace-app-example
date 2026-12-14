@@ -30,7 +30,7 @@ Hacer estos chequeos sobre el archivo del build de producción:
 - [ ] Sign in with Apple, si la app tiene algún otro login social (iOS).
 - [ ] Eliminación de cuenta dentro de la app, si un usuario puede crear una cuenta.
 - [ ] La URL de la política de privacidad y la URL de soporte funcionan.
-- [ ] Manifiesto de privacidad de iOS (`ios/CocosChallenge/PrivacyInfo.xcprivacy`): declara cada API de "required reason". Revisar también las librerías de terceros.
+- [ ] Manifiesto de privacidad de iOS (`ios/StockMarketplace/PrivacyInfo.xcprivacy`): declara cada API de "required reason". Revisar también las librerías de terceros.
 - [ ] Las etiquetas de privacidad del App Store y el formulario de seguridad de datos de Play coinciden con los datos que recolectan la app y sus SDKs.
 - [ ] Cada `NS*UsageDescription` y cada permiso de Android tiene un texto de motivo específico. La app pide un permiso solo cuando lo necesita.
 - [ ] Capturas, descripción, palabras clave, clasificación por edad y notas para la revisión con una cuenta demo están listas.

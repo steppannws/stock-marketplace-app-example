@@ -94,7 +94,7 @@ Naming: PascalCase for components and screens, camelCase for everything else (`u
 - Patch a library only with `pnpm patch`, and add the reason to `docs/decisions.md` (Patches).
 
 **Secrets**
-- `.env` is committed and holds public build-time values only (API URL, default candidate id, an empty DSN). Nothing secret in the repo. `.env*.local` is gitignored.
+- `.env` is committed and holds public build-time values only (API URL, empty = bundled mock backend; default candidate id; an empty DSN). Nothing secret in the repo. `.env*.local` is gitignored.
 
 ## Tests
 
