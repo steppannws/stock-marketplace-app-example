@@ -31,7 +31,7 @@ export const useSessionStore = create<SessionState>()(
       setBugLevel: (bugLevel) => set({ bugLevel }),
     }),
     {
-      name: 'cocos.session',
+      name: 'stock-marketplace.session',
       storage: createJSONStorage(() => storage),
       partialize: (state) => ({
         candidateId: state.candidateId,

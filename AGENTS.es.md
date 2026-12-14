@@ -94,7 +94,7 @@ Nombres: PascalCase para componentes y pantallas, camelCase para todo lo demás 
 - Parchear una librería solo con `pnpm patch`, y agregar el motivo en `docs/decisions.md` (Patches).
 
 **Secretos**
-- `.env` está commiteado y solo tiene valores públicos de build (URL de la API, candidate id por defecto, un DSN vacío). Nada secreto en el repo. `.env*.local` está en gitignore.
+- `.env` está commiteado y solo tiene valores públicos de build (URL de la API, vacía = backend mock incluido; candidate id por defecto; un DSN vacío). Nada secreto en el repo. `.env*.local` está en gitignore.
 
 ## Tests
 

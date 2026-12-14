@@ -8,7 +8,7 @@ Una línea por cada elección: qué y por qué. Actualizar `decisions.md` (y est
 
 | Elección | Por qué |
 |---|---|
-| React Native bare (community CLI), sin Expo | Una decisión de producto para este desafío: el repo muestra los proyectos nativos y la configuración de CocoaPods y Gradle directamente. El desafío prefiere Expo pero no lo exige. `scripts/run-app.sh` y `verify.sh --full` usan la toolchain bare (Xcode, Gradle, Metro). |
+| React Native bare (community CLI), sin Expo | Una decisión de producto: el repo muestra los proyectos nativos y la configuración de CocoaPods y Gradle directamente. `scripts/run-app.sh` y `verify.sh --full` usan la toolchain bare (Xcode, Gradle, Metro). |
 | New Architecture y Hermes (valores por defecto del template) | Son los valores por defecto actuales, y todas las dependencias de esta app los soportan. |
 | pnpm con `nodeLinker: hoisted` | El autolinking, Gradle y CocoaPods esperan que cada `node_modules/<lib>` sea un directorio real, no un symlink. Para una sola app, un `node_modules` con symlinks agrega riesgo y no aporta nada. La opción está en `pnpm-workspace.yaml`, porque pnpm 11 ignora `.npmrc` para sus propias opciones. |
 | `react-native-config` para valores de build | Un archivo `.env` por entorno (`ENVFILE=...`). Ambas plataformas lo leen de forma nativa. `src/config/env.ts` lo valida una vez con zod. `.env` está en git porque solo tiene valores públicos. |
@@ -18,7 +18,7 @@ Una línea por cada elección: qué y por qué. Actualizar `decisions.md` (y est
 
 | Elección | Por qué |
 |---|---|
-| React Navigation: bottom tabs y un native stack. El formulario de orden y el detalle de orden son rutas modales. | Las cuatro tareas principales del desafío se corresponden con cuatro tabs. "Tocar un instrumento y completar el formulario de orden" es un modal sobre cualquier tab. Los parámetros de ruta contienen solo ids. Los modales leen precios, tenencias y órdenes de la caché de queries. |
+| React Navigation: bottom tabs y un native stack. El formulario de orden y el detalle de orden son rutas modales. | Las cuatro tareas principales de la app se corresponden con cuatro tabs. "Tocar un instrumento y completar el formulario de orden" es un modal sobre cualquier tab. Los parámetros de ruta contienen solo ids. Los modales leen precios, tenencias y órdenes de la caché de queries. |
 | TanStack Query para el estado del servidor, guardado en MMKV | Da caché, reintentos, lecturas offline y cancelación de requests. La respuesta del servidor es la única copia de los datos del servidor. Cada pantalla calcula sus valores en `useMemo`. |
 | zustand para el estado de cliente | El store tiene solo tres campos: el candidate id, el nivel de bugs de debug y la preferencia de tema (`null` sigue al sistema). Redux es demasiado boilerplate para tres campos. |
 | Sin cola offline para órdenes | La API no tiene claves de idempotencia. Una orden MARKET enviada más tarde se ejecuta a otro precio. La app cachea lecturas, pero una orden necesita conexión (`docs/offline.es.md`). |

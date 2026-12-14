@@ -15,9 +15,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "CocosChallenge.app"
-               BlueprintName = "CocosChallenge"
-               ReferencedContainer = "container:CocosChallenge.xcodeproj">
+               BuildableName = "StockMarketplace.app"
+               BlueprintName = "StockMarketplace"
+               ReferencedContainer = "container:StockMarketplace.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "CocosChallengeTests.xctest"
-               BlueprintName = "CocosChallengeTests"
-               ReferencedContainer = "container:CocosChallenge.xcodeproj">
+               BuildableName = "StockMarketplaceTests.xctest"
+               BlueprintName = "StockMarketplaceTests"
+               ReferencedContainer = "container:StockMarketplace.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -55,9 +55,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "CocosChallenge.app"
-            BlueprintName = "CocosChallenge"
-            ReferencedContainer = "container:CocosChallenge.xcodeproj">
+            BuildableName = "StockMarketplace.app"
+            BlueprintName = "StockMarketplace"
+            ReferencedContainer = "container:StockMarketplace.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -72,9 +72,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "CocosChallenge.app"
-            BlueprintName = "CocosChallenge"
-            ReferencedContainer = "container:CocosChallenge.xcodeproj">
+            BuildableName = "StockMarketplace.app"
+            BlueprintName = "StockMarketplace"
+            ReferencedContainer = "container:StockMarketplace.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

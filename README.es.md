@@ -1,14 +1,14 @@
 <div align="center">
 
-<img src="src/assets/brand/icon.svg" width="96" height="96" alt="Ícono de la app Cocos Challenge" />
+<img src="src/assets/brand/icon.svg" width="96" height="96" alt="Ícono de Stock Marketplace App" />
 
-# Cocos Challenge
+# Stock Marketplace App
 
-**Una app de broker en React Native: mercado, portfolio y órdenes, en español e inglés, con tema claro y oscuro.**
+**Una app de broker de ejemplo en React Native: mercado, portfolio y órdenes, en español e inglés, con tema claro y oscuro.**
 
-Hecha para el [desafío React Native de Cocos Capital](https://github.com/cocos-capital/cocos-challenge/blob/main/react-native-challenge.md).
+Un ejemplo y un template para apps de compra y venta de acciones: sirve como referencia o como base para una app propia. No necesita servidor: un backend mock dentro del repo (`src/api/mock`) responde cada request, y una línea en `.env` apunta la app a una API real.
 
-[![CI](https://github.com/steppannws/cocos-challenge/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/steppannws/cocos-challenge/actions/workflows/ci.yml)
+[![CI](https://github.com/steppannws/stock-marketplace-app-example/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/steppannws/stock-marketplace-app-example/actions/workflows/ci.yml)
 ![React Native 0.88](https://img.shields.io/badge/React_Native-0.88-61DAFB?logo=react&logoColor=white)
 ![New Architecture](https://img.shields.io/badge/New_Architecture-Hermes-0A2462)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -18,7 +18,7 @@ Hecha para el [desafío React Native de Cocos Capital](https://github.com/cocos-
 
 Traducción de [`README.md`](README.md). Si hay diferencias, vale la versión en inglés.
 
-[Funciones](#funciones) · [Capturas](#capturas) · [Cómo correrla](#cómo-correrla) · [Decisiones técnicas](#decisiones-técnicas) · [Limitaciones](#limitaciones)
+[Funciones](#funciones) · [Capturas](#capturas) · [Cómo correrla](#cómo-correrla) · [Decisiones técnicas](#decisiones-técnicas) · [Limitaciones](#limitaciones) · [Licencia](#licencia)
 
 <br />
 
@@ -58,7 +58,7 @@ Las capturas salen del simulador de iPhone 16 Pro (iOS 18.2). El flujo de Maestr
 
 ## Requisitos y dónde viven
 
-| Requisito del desafío | Pantalla | Código |
+| Funcionalidad | Pantalla | Código |
 |---|---|---|
 | `/instruments`: ticker, nombre, último precio, rendimiento diario | Tab **Mercado**, con una fila de "Mayores movimientos" | `src/screens/MarketScreen`. `dailyReturn` y `topMovers` en `src/utils/portfolio.ts` calculan los valores. |
 | `/search?query=` por ticker | Caja de búsqueda en el tab Mercado. La búsqueda espera 300 ms después de la última tecla y deja los resultados anteriores en pantalla mientras carga. | `useMarketList` en `src/screens/MarketScreen/hooks` |
@@ -89,17 +89,17 @@ pnpm ios              # o: pnpm android
 La configuración está en `.env`. El archivo está en git porque solo tiene valores públicos:
 
 ```
-API_URL=https://dummy-api-topaz.vercel.app
-CANDIDATE_ID=stepan-nikulenko   # X-Candidate-Id: la API guarda un portfolio por valor. El tab Cuenta puede cambiarlo.
+API_URL=                        # vacío = el backend mock incluido; con una URL usa una API real
+CANDIDATE_ID=demo               # X-Candidate-Id: un portfolio por valor. El tab Cuenta puede cambiarlo.
 SENTRY_DSN=                     # vacío = reporte de crashes apagado
 ```
 
-La API también exige el header `X-Enable-Bugs`. La app manda `off`, que da el comportamiento correcto de la API. En un build de debug, el tab Cuenta puede cambiar el valor a `easy`, `medium` o `hard`. La API entonces inyecta defectos y se puede ver cómo los maneja la UI. Un build de release siempre manda `off`.
+Cada request también manda el header `X-Enable-Bugs`. La app manda `off`. En un build de debug, el tab Cuenta puede cambiar el valor a `easy`, `medium` o `hard`, y el backend entonces inyecta defectos, así se puede ver cómo los maneja la UI. Un build de release siempre manda `off`.
 
 ## Chequeos
 
 ```bash
-pnpm verify        # typecheck + lint + 66 tests unitarios (el hook de pre-commit también lo corre)
+pnpm verify        # typecheck + lint + 73 tests unitarios (el hook de pre-commit también lo corre)
 pnpm verify:full   # verify + bundles de release para ambas plataformas + chequeo del bundle de dev (CI corre esto)
 scripts/run-app.sh ios .maestro/tour.yaml   # simulador + build de debug + flujo de Maestro + capturas en artifacts/screenshots/
 ```
@@ -117,7 +117,7 @@ Flujos de Maestro:
 ### La respuesta del servidor es la única copia de los datos del servidor
 
 - Las respuestas de la API viven en **TanStack Query** y en ningún otro lado. Todas las query keys están en `src/api/queryKeys.ts`. Las keys de los datos por candidato incluyen el candidate id. Así, un cambio de cuenta dispara un fetch nuevo y nunca muestra la caché de otro candidato.
-- Cada valor en pantalla es una **función pura de una respuesta**. `dailyReturn`, `holdingMetrics`, `portfolioTotals`, `portfolioAllocation`, `topMovers` y `maxSharesForAmount` (`src/utils`) corren dentro de `useMemo`. Los tests unitarios los verifican con los números del desafío.
+- Cada valor en pantalla es una **función pura de una respuesta**. `dailyReturn`, `holdingMetrics`, `portfolioTotals`, `portfolioAllocation`, `topMovers` y `maxSharesForAmount` (`src/utils`) corren dentro de `useMemo`. Los tests unitarios los verifican con números conocidos.
 - El formulario de orden es el ejemplo más claro. Las cinco entradas (operación, tipo, modo cantidad o monto, valor, precio límite) y los datos de mercado entran a una sola función, `deriveOrder`. Devuelve la cantidad a enviar, el precio, el total estimado y todos los errores de validación. La pantalla muestra ese objeto. El estado del componente no guarda una segunda copia de "cantidad" ni de "isValid". Los 13 tests de `orderForm.test.ts` cubren el formulario completo sin renderizar.
 - El **estado de cliente** es solo el candidate id y el nivel de bugs de debug. Un store chico de zustand los guarda en MMKV.
 
@@ -132,7 +132,7 @@ La API manda los precios como pesos en float (`45.72`). Los esquemas zod en `src
 - **Un solo punto de entrada HTTP**: `request()` en `src/api/client.ts`. Agrega los headers requeridos y un timeout de 15 s. Parsea el body y lo valida con el esquema zod del llamador. Si falla, lanza un `ApiError` de uno de estos tipos:
   - `network`: sin conexión.
   - `timeout`: sin respuesta en 15 s.
-  - `http`: un status 4xx o 5xx. El error contiene el texto de la API, por ejemplo "Insufficient cash".
+  - `http`: un status 4xx o 5xx. El error contiene el texto de la API, por ejemplo "LIMIT orders need a price".
   - `shape`: una respuesta 200 con un body que no coincide con el esquema.
 
   Una regla de lint prohíbe `fetch` en cualquier otro archivo.
@@ -151,7 +151,7 @@ La API manda los precios como pesos en float (`45.72`). Los esquemas zod en `src
 
 ### Estrategia de testing
 
-- **Vitest en Node, solo para lógica** (66 tests). Los tests cubren la matemática de dinero, los valores derivados, el formulario de orden y los esquemas zod. También cubren el cliente HTTP con un `fetch` mockeado: headers, cada tipo de error, timeout y abort.
+- **Vitest en Node, solo para lógica** (73 tests). Los tests cubren la matemática de dinero, los valores derivados, el formulario de orden y los esquemas zod. También cubren el cliente HTTP con un `fetch` mockeado: headers, cada tipo de error, timeout y abort.
 - `tests/platform.test.ts` lee archivos fuente y encuentra errores que solo ocurren en un dispositivo. Por ejemplo: i18n tiene que ser el primer import, el placeholder de cleartext traffic tiene que seguir en el manifest de Android, y cada clave de env tiene que estar en `.env`.
 - **Maestro** prueba las pantallas. `scripts/run-app.sh` arranca un simulador, compila la app de debug si hace falta, corre un flujo y guarda las capturas en una ruta fija. El proyecto no tiene snapshot tests: se rompen con cada cambio visual y prueban poco.
 - `pnpm verify` corre en el hook de pre-commit (`.githooks/pre-commit`, con gitleaks cuando está instalado). GitHub Actions corre `pnpm verify:full`.
@@ -176,14 +176,23 @@ Son límites conocidos. Algunos vienen de la API y otros son decisiones de alcan
 - **Sin pipeline de release.** CI corre los chequeos y compila los bundles de JS. No firma ni sube un build. Maestro no corre en CI. [`docs/production-checklist.es.md`](docs/production-checklist.es.md) lista el trabajo que necesita un release a las tiendas.
 - **Pocos tests de pantalla.** Tres flujos de Maestro cubren los caminos principales en iOS. Los estados de error no tienen test automático. Los niveles de bugs sirven para probarlos a mano.
 
-## Notas sobre la API
+## El contrato del backend y el mock
 
-Son observaciones del desarrollo. El nivel de bugs era `off` salvo que una línea diga otra cosa.
+La app habla REST con JSON en snake_case y precios en pesos float. Con `API_URL` vacío, `request()` manda cada llamada a `mockFetch` (`src/api/mock/server.ts`) en vez de `fetch`. El mock responde los mismos paths, headers y formas, así los esquemas y cada camino de error corren sin cambios. Para usar un backend propio, hay que implementar este contrato y completar `API_URL`.
 
-- Cada endpoint necesita el header `X-Enable-Bugs`. `/portfolio`, `/orders` y `/reset` también necesitan `X-Candidate-Id`. La consigna de React Native no menciona estos headers. La consigna de QA del mismo repositorio los documenta.
-- El portfolio es `{ cash, holdings[] }` por candidato. La API lo calcula a partir de las órdenes `FILLED` y resta el efectivo reservado por las órdenes `PENDING`. Una tenencia no tiene `name`. La app toma el nombre de la lista de instrumentos en caché.
-- `POST /orders` devuelve `201` para una orden MARKET y `200` en algunos niveles de bugs. La app solo chequea `ok`. Un body 4xx es `{ "error": "..." }`, y la app muestra ese texto sin cambios.
-- En el nivel `easy`, el portfolio puede estar desactualizado. En el nivel `hard`, una orden MARKET se ejecuta a `close_price` en lugar de `last_price`. Estos niveles son buenas entradas para probar los estados de error.
+| Endpoint | Respuesta |
+|---|---|
+| `GET /instruments` | la lista de instrumentos (`src/api/mock/instruments.json`) |
+| `GET /search?query=` | los instrumentos cuyo ticker o nombre contiene la búsqueda |
+| `GET /portfolio` | `{ cash, holdings[] }`, calculado a partir de las órdenes `FILLED`, neto de lo que reservan las órdenes `PENDING`. Una tenencia no tiene `name`; la app lo toma de la lista de instrumentos. |
+| `GET /orders` | las órdenes de esta cuenta |
+| `POST /orders` | `201` con la orden. Un body 4xx es `{ "error": "..." }`, y la app muestra ese texto sin cambios. |
+| `POST /reset` | borra las órdenes de esta cuenta (vuelve a 1.000.000 ARS) |
+
+- `/portfolio`, `/orders` y `/reset` necesitan `X-Candidate-Id`: cada valor es una cuenta separada.
+- El mock ejecuta una orden MARKET a `last_price`. Una orden LIMIT se ejecuta en el momento si su precio cruza `last_price`; si no, queda `PENDING`. Una orden que la cuenta no puede cubrir se guarda como `REJECTED`.
+- El mock guarda sus órdenes en MMKV, así sobreviven a un reinicio. Los precios no se mueven.
+- Niveles de bugs en el mock: `easy` responde después de 2 s, `medium` hace fallar una de cada tres lecturas con un 500, `hard` manda una lista de instrumentos con una forma inválida.
 
 ## Próximos pasos
 
@@ -217,3 +226,7 @@ scripts/                     verify.sh, run-app.sh, setup-hooks.sh
 docs/                        decisions.md, offline.md, production-checklist.md (y sus traducciones .es.md)
 AGENTS.md                    reglas de trabajo para humanos y agentes de IA en este repo
 ```
+
+## Licencia
+
+[MIT](LICENSE) © 2026 Stepan Nikulenko. Uso libre: se puede usar, copiar, modificar y distribuir, también en apps comerciales. Hay que conservar el aviso de copyright y la licencia.

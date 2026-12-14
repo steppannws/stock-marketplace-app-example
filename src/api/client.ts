@@ -1,6 +1,7 @@
 import type { z } from 'zod';
 import { env } from '@/config/env';
 import { useSessionStore } from '@/store/session';
+import { mockFetch } from './mock/server';
 
 export type ApiErrorKind = 'network' | 'timeout' | 'http' | 'shape';
 
@@ -44,7 +45,7 @@ const errorMessage = (body: unknown, fallback: string): string =>
     ? body.error
     : fallback;
 
-// Headers the challenge API requires on every call (see PRODUCT_BRIEF.md, Backend).
+// Headers the backend requires on every call (see PRODUCT_BRIEF.md, Backend).
 const headers = (candidateId?: string): Record<string, string> => {
   const session = useSessionStore.getState();
   return {
@@ -67,12 +68,14 @@ export async function request<T>(
 
   let response: Response;
   try {
-    response = await fetch(`${env.API_URL}${path}`, {
+    const init: RequestInit = {
       method,
       headers: headers(candidateId),
       body: body === undefined ? undefined : JSON.stringify(body),
       signal: controller.signal,
-    });
+    };
+    // No API_URL: the bundled mock backend answers (src/api/mock), so the app runs with no server.
+    response = await (env.API_URL ? fetch(`${env.API_URL}${path}`, init) : mockFetch(path, init));
   } catch (error) {
     const timedOut = controller.signal.aborted && !signal?.aborted;
     throw new ApiError(timedOut ? 'timeout' : 'network', String(error));

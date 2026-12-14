@@ -30,7 +30,7 @@ Do these checks on the production build file:
 - [ ] Sign in with Apple, if the app has any other social login (iOS).
 - [ ] Account deletion in the app, if a user can make an account.
 - [ ] The privacy policy URL and the support URL work.
-- [ ] iOS privacy manifest (`ios/CocosChallenge/PrivacyInfo.xcprivacy`): it declares each "required reason" API. Check the third-party libraries too.
+- [ ] iOS privacy manifest (`ios/StockMarketplace/PrivacyInfo.xcprivacy`): it declares each "required reason" API. Check the third-party libraries too.
 - [ ] The App Store privacy labels and the Play data safety form agree with the data that the app and its SDKs collect.
 - [ ] Each `NS*UsageDescription` and each Android permission has a specific reason text. The app asks for a permission only when it needs it.
 - [ ] Screenshots, description, keywords, age rating, and review notes with a demo account are ready.

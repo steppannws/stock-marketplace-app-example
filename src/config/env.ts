@@ -2,7 +2,8 @@ import Config from 'react-native-config';
 import { z } from 'zod';
 
 const schema = z.object({
-  API_URL: z.url(),
+  // Empty: use the bundled mock backend (src/api/mock/server.ts).
+  API_URL: z.union([z.literal(''), z.url()]).default(''),
   CANDIDATE_ID: z.string().trim().min(1),
   SENTRY_DSN: z.string().trim().default(''),
 });

@@ -1,5 +1,5 @@
 {
-  "app": { "name": "Cocos Challenge" },
+  "app": { "name": "Stock Marketplace App" },
   "tabs": {
     "market": "Mercado",
     "portfolio": "Portfolio",
@@ -160,7 +160,7 @@
     "reset": "Reiniciar cuenta",
     "resetHint": "Borra tus órdenes y tenencias. Volvés a 1.000.000 ARS.",
     "resetDone": "Cuenta reiniciada.",
-    "about": "Cocos Challenge · React Native {{version}}",
+    "about": "Stock Marketplace App · React Native {{version}}",
     "appearance": "Apariencia",
     "darkMode": "Modo oscuro",
     "darkModeHint": "Sigue la configuración del teléfono hasta que lo cambies acá."

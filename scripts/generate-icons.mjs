@@ -6,7 +6,7 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import sharp from 'sharp';
 
 const svg = readFileSync('src/assets/brand/icon.svg');
-const iosDir = 'ios/CocosChallenge/Images.xcassets/AppIcon.appiconset';
+const iosDir = 'ios/StockMarketplace/Images.xcassets/AppIcon.appiconset';
 const resDir = 'android/app/src/main/res';
 const densities = { mdpi: 48, hdpi: 72, xhdpi: 96, xxhdpi: 144, xxxhdpi: 192 };
 

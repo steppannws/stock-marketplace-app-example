@@ -1,4 +1,4 @@
-package com.stepan.cocoschallenge
+package com.stepan.stockmarketplace
 
 import android.app.Application
 import com.facebook.react.PackageList

@@ -28,7 +28,11 @@ export const queryClient = new QueryClient({
 
 // Reads survive restarts and work offline (PRODUCT_BRIEF.md, Backend). Writes are never queued.
 export const persistOptions = {
-  persister: createSyncStoragePersister({ storage, key: 'cocos.query-cache', throttleTime: 1_000 }),
+  persister: createSyncStoragePersister({
+    storage,
+    key: 'stock-marketplace.query-cache',
+    throttleTime: 1_000,
+  }),
   maxAge: 7 * DAY_MS,
   buster: 'v1',
   // Search needs the network anyway; persisting every typed term only grows the cache.
