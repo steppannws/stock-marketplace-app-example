@@ -4,6 +4,9 @@ import { z } from 'zod';
 vi.mock('@/config/env', () => ({
   env: { API_URL: 'https://api.test', CANDIDATE_ID: 'x', SENTRY_DSN: '' },
 }));
+vi.mock('@/offline/storage', () => ({
+  storage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+}));
 vi.mock('@/store/session', () => ({
   useSessionStore: { getState: () => ({ candidateId: 'alice', bugLevel: 'hard' }) },
 }));
@@ -27,7 +30,7 @@ afterEach(() => {
 });
 
 describe('request', () => {
-  it('sends the challenge headers and parses the response', async () => {
+  it('sends the backend headers and parses the response', async () => {
     respond(200, { ok: true });
     await expect(request('/ping', { schema })).resolves.toEqual({ ok: true });
     const [url, init] = fetchMock.mock.calls[0] ?? [];
